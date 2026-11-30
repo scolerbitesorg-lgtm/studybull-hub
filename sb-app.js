@@ -114,8 +114,6 @@ async function gatePage(token,reason,instant){
   const render=busy=>{o.innerHTML=window.sbGateCard(info,msg(),busy);bind()};
   const bind=()=>{
     const nt=o.querySelector('#gatenot'),jn=o.querySelector('#gatejoin'),vf=o.querySelector('#gateverify'),stt=o.querySelector('#gatestate');
-    nt.onclick=()=>{dead=true;gateClose()};
-    if(!o.querySelector('#gatebid')){gfetch('/api/gate?action=bid').then(r=>r.json()).then(r=>{if(!r||!r.bid||!alive())return;const gc=o.querySelector('.gc');if(!gc||o.querySelector('#gatebid'))return;const d=document.createElement('div');d.id='gatebid';d.style.cssText='margin-top:14px;padding-top:12px;border-top:1px solid rgba(148,163,184,.25);font-size:12px;color:#94a3b8;text-align:center';d.innerHTML='<button type="button" id="gatebidopen" style="background:none;border:1px solid #475569;color:#cbd5e1;border-radius:10px;padding:8px 14px;font-size:13px;cursor:pointer">Already in the channel? Link with bot</button>';gc.appendChild(d);d.querySelector('#gatebidopen').onclick=()=>{acted=true;tgOpen(r.url);const st=o.querySelector('#gatestate');if(st)st.textContent='Press Start in Telegram, then come back. Checking...'}}).catch(()=>{})}
     jn.onclick=e=>{acted=true;const u=(gs&&gs.join)||info.link;if(!u)return;e.preventDefault();tgOpen(u);stt.textContent='Join in Telegram, then come back. This page unlocks by itself.'};
     const botFlow=async()=>{stt.textContent='Opening Telegram...';try{if(!gs||!gs.url)gs=await prep();if(!gs||!gs.url)throw Error();tgOpen(gs.url);stt.textContent='Press Start in Telegram, then come back. Checking...'}catch{stt.textContent='Could not start verification. Try again.'}};
     vf.onclick=async()=>{acted=true;
@@ -168,3 +166,4 @@ function trkFlush(){if(!trkReady||!trkVid||!trkQueue.length&&!trkSec)return;cons
 (function trkBoot(){try{const last=Number(readStore('sb_hub_vseen',0))||0;if(trkCode&&Date.now()-last>1800000)track('visit','');trkRegister().then(()=>trkFlush());setInterval(()=>{trkBeat();if(trkSec>=60||trkQueue.length>=10)trkFlush()},30000);document.addEventListener('visibilitychange',()=>{trkBeat();if(document.visibilityState==='hidden')trkFlush()});window.addEventListener('pagehide',()=>{trkBeat();trkFlush()})}catch{}})();
 
 document.addEventListener('click',e=>{if(!e.target.closest('#bellbtn'))return;const go=()=>{const t=document.querySelector('.topnotice,.empty[style]');if(t)t.scrollIntoView({behavior:'smooth',block:'center'})};if(location.hash&&location.hash!=='#home'&&location.hash!=='#'){location.hash='#home';setTimeout(go,400)}else go()});
+
